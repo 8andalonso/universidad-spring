@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: universidad-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: universidad
+      MYSQL_USER: universidad
+      MYSQL_PASSWORD: universidad
+    ports:
+      # Si ya tienes un MySQL local ocupando el 3306, cambia a "3307:3306"
+      # y ajusta spring.datasource.url a localhost:3307
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mysql_data:

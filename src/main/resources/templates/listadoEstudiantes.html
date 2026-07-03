@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>listado de estudiantes</title>
+<style>
+table, th, td {
+	border: 1px solid black;
+	border-collapse: collapse;
+}
+
+th, td {
+	padding: 10px;
+}
+</style>
+</head>
+<body>
+	<h1>listado de estudiantes</h1>
+
+	<div>
+		<a th:href="@{/estudiantes/alta}">Alta de un estudiante</a> 
+		<a th:href="@{/profesores/listar}">Ver lista de profesores</a>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th>nombre</th>
+				<th>apellido</th>
+				<th>segundo apellido</th>
+				<th>genero</th>
+				<th>fecha de matriculación</th>
+				<th>detalles</th>
+				<th>modificar</th>
+				<th>borrar</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="estudiante : ${estudiantes}">
+				<td th:text="${estudiante.nombre}"></td>
+				<td th:text="${estudiante.primerApellido}"></td>
+				<td th:text="${estudiante.segundoApellido}"></td>
+				<td th:text="${estudiante.genero.name()}"></td>
+				<td th:text="${estudiante.fechaMatricula}"></td>
+				<td><a th:href="@{/estudiantes/details/} + ${estudiante.id}">Detalles</a></td>
+				<td><a th:href="@{/estudiantes/update/} + ${estudiante.id}">Modificar</a></td>
+				<td><a th:href="@{/estudiantes/delete/} + ${estudiante.id}">Eliminar</a></td>
+			</tr>
+	</table>
+</body>
+</html>

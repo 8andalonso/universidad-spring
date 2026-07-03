@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del profesor</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+        }
+        h1 {
+            color: #1f3a5f;
+        }
+        ul {
+            line-height: 1.9;
+            font-size: 1.1em;
+        }
+        img {
+            max-width: 250px;
+            border: 2px solid #1f3a5f;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 th:text="'Profesor: ' + ${profesor.nombre} + ' ' + ${profesor.primerApellido}
+        + (${profesor.segundoApellido} != null ? ' ' + ${profesor.segundoApellido} : '')"></h1>
+
+    <ul>
+        <li th:text="'Facultad: ' + ${profesor.facultad.nombre}"></li>
+        <li th:text="'Género: ' + (${profesor.genero} != null ? ${profesor.genero} : 'No indicado')"></li>
+        <li th:text="'Fecha de alta: ' + ${#temporals.format(profesor.fechaAlta, 'dd/MM/yyyy')}"></li>
+        <li th:text="'Salario: ' + ${profesor.salario} + ' €'"></li>
+    </ul>
+
+    <div th:if="${profesor.foto != null}">
+        <h3>Foto del profesor</h3>
+        <img th:src="@{/imagenes/{foto}(foto=${profesor.foto})}" alt="Foto del profesor">
+    </div>
+    <p th:unless="${profesor.foto != null}">Este profesor no tiene foto.</p>
+
+    <p><a th:href="@{/profesores/listar}">Volver al listado</a></p>
+</body>
+
+</html>
